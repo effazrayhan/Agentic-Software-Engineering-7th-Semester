@@ -1,0 +1,94 @@
+{
+  "prompt_only": {
+    "calls": 150,
+    "valid": 150,
+    "valid_rate": 1.0,
+    "cost_usd": 0.0103833,
+    "runs": [
+      {
+        "run": 1,
+        "invalid_rate": 0.0,
+        "cost_usd": 0.0034611,
+        "field_accuracy": 0.86
+      },
+      {
+        "run": 2,
+        "invalid_rate": 0.0,
+        "cost_usd": 0.0034611,
+        "field_accuracy": 0.86
+      },
+      {
+        "run": 3,
+        "invalid_rate": 0.0,
+        "cost_usd": 0.0034611,
+        "field_accuracy": 0.86
+      }
+    ],
+    "spread": {
+      "invalid_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0
+      },
+      "cost_usd": {
+        "mean": 0.0034611,
+        "min": 0.0034611,
+        "max": 0.0034611,
+        "stdev": 0.0
+      },
+      "field_accuracy": {
+        "mean": 0.86,
+        "min": 0.86,
+        "max": 0.86,
+        "stdev": 0.0
+      }
+    }
+  },
+  "grammar": {
+    "calls": 150,
+    "valid": 150,
+    "valid_rate": 1.0,
+    "cost_usd": 0.0103833,
+    "runs": [
+      {
+        "run": 1,
+        "invalid_rate": 0.0,
+        "cost_usd": 0.0034611,
+        "field_accuracy": 0.86
+      },
+      {
+        "run": 2,
+        "invalid_rate": 0.0,
+        "cost_usd": 0.0034611,
+        "field_accuracy": 0.86
+      },
+      {
+        "run": 3,
+        "invalid_rate": 0.0,
+        "cost_usd": 0.0034611,
+        "field_accuracy": 0.86
+      }
+    ],
+    "spread": {
+      "invalid_rate": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "stdev": 0.0
+      },
+      "cost_usd": {
+        "mean": 0.0034611,
+        "min": 0.0034611,
+        "max": 0.0034611,
+        "stdev": 0.0
+      },
+      "field_accuracy": {
+        "mean": 0.86,
+        "min": 0.86,
+        "max": 0.86,
+        "stdev": 0.0
+      }
+    }
+  }
+}

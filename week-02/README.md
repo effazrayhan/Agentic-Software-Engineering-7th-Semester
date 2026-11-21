@@ -39,13 +39,14 @@ cd week-02 && python3 -c "import kv_cache as k; c=k.model_config('qwen2.5:7b'); 
 cd week-02 && python3 extract.py --model qwen2.5:3b
 ```
 
-Outputs: `results.jsonl` (one row per call) and `comparison.json` (per-approach validity and cost). Both are expected to be committed once produced from a real run.
+Outputs: `results.jsonl` (one row per call) and `comparison.json` (per-approach totals, per-run invalid rate / field accuracy / cost, and mean/min/max/stdev spread over the 3 runs). Both are expected to be committed once produced from a real run.
 
 ## Files
 
 - `kv_cache.py`, `kv_answer_key.json` — task 1 calculation and self-derived key.
+- `notices/answer_key.json` — hand-labelled gold for 5 scored fields (summary is free text, not scored).
 - `notices/` — corpus, `schema_v1.json`, loaders and validator.
 - `agentlab/lm.py` — ledger stand-in.
 - `extract.py` — runner, Ollama backend, result writing.
-- `tests/` — 23 unit tests using fake backends.
+- `tests/` — 28 unit tests incl. `tests/test_contract.py` (additive schema change accepted, breaking ones rejected) using fake backends.
 - `report.md` — report; extraction numbers are TODO until a real run exists.

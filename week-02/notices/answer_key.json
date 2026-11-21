@@ -1,0 +1,355 @@
+{
+ "_note": "Hand-labelled gold for the synthetic corpus, written before any model run. Rules: domain = the domain named; notice_type = main subject of the notice; severity = 'Critical:' -> critical, 'Warning:' -> warning, otherwise info; due_date = the (first) date in the text. summary is free text and not scored.",
+ "answers": {
+  "N001": {
+   "notice_id": "N001",
+   "domain": "example.com",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-03-01"
+  },
+  "N002": {
+   "notice_id": "N002",
+   "domain": "oldsite.net",
+   "notice_type": "expiry",
+   "severity": "info",
+   "due_date": "2026-04-12"
+  },
+  "N003": {
+   "notice_id": "N003",
+   "domain": "badactor.io",
+   "notice_type": "suspension",
+   "severity": "info",
+   "due_date": "2026-02-20"
+  },
+  "N004": {
+   "notice_id": "N004",
+   "domain": "movedomain.org",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-01-15"
+  },
+  "N005": {
+   "notice_id": "N005",
+   "domain": "holder.test",
+   "notice_type": "ownership",
+   "severity": "info",
+   "due_date": "2026-05-03"
+  },
+  "N006": {
+   "notice_id": "N006",
+   "domain": "mail.example.com",
+   "notice_type": "dns",
+   "severity": "warning",
+   "due_date": "2026-06-07"
+  },
+  "N007": {
+   "notice_id": "N007",
+   "domain": "secure.example.net",
+   "notice_type": "security",
+   "severity": "critical",
+   "due_date": "2026-07-19"
+  },
+  "N008": {
+   "notice_id": "N008",
+   "domain": "alpha.dev",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-08-01"
+  },
+  "N009": {
+   "notice_id": "N009",
+   "domain": "beta.store",
+   "notice_type": "expiry",
+   "severity": "info",
+   "due_date": "2026-09-14"
+  },
+  "N010": {
+   "notice_id": "N010",
+   "domain": "gamma.cloud",
+   "notice_type": "suspension",
+   "severity": "critical",
+   "due_date": "2026-03-22"
+  },
+  "N011": {
+   "notice_id": "N011",
+   "domain": "delta.info",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-02-11"
+  },
+  "N012": {
+   "notice_id": "N012",
+   "domain": "epsilon.biz",
+   "notice_type": "ownership",
+   "severity": "warning",
+   "due_date": "2026-04-30"
+  },
+  "N013": {
+   "notice_id": "N013",
+   "domain": "zeta.name",
+   "notice_type": "dns",
+   "severity": "info",
+   "due_date": "2026-05-18"
+  },
+  "N014": {
+   "notice_id": "N014",
+   "domain": "eta.co",
+   "notice_type": "security",
+   "severity": "info",
+   "due_date": "2026-06-25"
+  },
+  "N015": {
+   "notice_id": "N015",
+   "domain": "theta.app",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-10-02"
+  },
+  "N016": {
+   "notice_id": "N016",
+   "domain": "iota.tech",
+   "notice_type": "expiry",
+   "severity": "warning",
+   "due_date": "2026-07-08"
+  },
+  "N017": {
+   "notice_id": "N017",
+   "domain": "kappa.online",
+   "notice_type": "suspension",
+   "severity": "info",
+   "due_date": "2026-01-29"
+  },
+  "N018": {
+   "notice_id": "N018",
+   "domain": "lambda.xyz",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-03-05"
+  },
+  "N019": {
+   "notice_id": "N019",
+   "domain": "mu.site",
+   "notice_type": "ownership",
+   "severity": "critical",
+   "due_date": "2026-08-17"
+  },
+  "N020": {
+   "notice_id": "N020",
+   "domain": "nu.live",
+   "notice_type": "dns",
+   "severity": "info",
+   "due_date": "2026-09-09"
+  },
+  "N021": {
+   "notice_id": "N021",
+   "domain": "xi.group",
+   "notice_type": "security",
+   "severity": "info",
+   "due_date": "2026-11-11"
+  },
+  "N022": {
+   "notice_id": "N022",
+   "domain": "omicron.pro",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-12-01"
+  },
+  "N023": {
+   "notice_id": "N023",
+   "domain": "pi.network",
+   "notice_type": "dns",
+   "severity": "warning",
+   "due_date": "2026-02-02"
+  },
+  "N024": {
+   "notice_id": "N024",
+   "domain": "rho.services",
+   "notice_type": "expiry",
+   "severity": "info",
+   "due_date": "2026-04-04"
+  },
+  "N025": {
+   "notice_id": "N025",
+   "domain": "sigma.agency",
+   "notice_type": "suspension",
+   "severity": "info",
+   "due_date": "2026-05-21"
+  },
+  "N026": {
+   "notice_id": "N026",
+   "domain": "tau.consulting",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-06-30"
+  },
+  "N027": {
+   "notice_id": "N027",
+   "domain": "upsilon.capital",
+   "notice_type": "ownership",
+   "severity": "warning",
+   "due_date": "2026-07-14"
+  },
+  "N028": {
+   "notice_id": "N028",
+   "domain": "phi.solutions",
+   "notice_type": "dns",
+   "severity": "info",
+   "due_date": "2026-08-28"
+  },
+  "N029": {
+   "notice_id": "N029",
+   "domain": "chi.ventures",
+   "notice_type": "security",
+   "severity": "critical",
+   "due_date": "2026-09-19"
+  },
+  "N030": {
+   "notice_id": "N030",
+   "domain": "psi.academy",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-10-21"
+  },
+  "N031": {
+   "notice_id": "N031",
+   "domain": "omega.gallery",
+   "notice_type": "expiry",
+   "severity": "info",
+   "due_date": "2026-11-30"
+  },
+  "N032": {
+   "notice_id": "N032",
+   "domain": "alpha.partners",
+   "notice_type": "suspension",
+   "severity": "critical",
+   "due_date": "2026-01-08"
+  },
+  "N033": {
+   "notice_id": "N033",
+   "domain": "beta.associates",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-02-17"
+  },
+  "N034": {
+   "notice_id": "N034",
+   "domain": "gamma.museum",
+   "notice_type": "ownership",
+   "severity": "warning",
+   "due_date": "2026-03-29"
+  },
+  "N035": {
+   "notice_id": "N035",
+   "domain": "delta.club",
+   "notice_type": "dns",
+   "severity": "info",
+   "due_date": "2026-04-19"
+  },
+  "N036": {
+   "notice_id": "N036",
+   "domain": "epsilon.health",
+   "notice_type": "security",
+   "severity": "info",
+   "due_date": "2026-05-26"
+  },
+  "N037": {
+   "notice_id": "N037",
+   "domain": "zeta.rehab",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-06-12"
+  },
+  "N038": {
+   "notice_id": "N038",
+   "domain": "eta.lease",
+   "notice_type": "expiry",
+   "severity": "warning",
+   "due_date": "2026-07-23"
+  },
+  "N039": {
+   "notice_id": "N039",
+   "domain": "theta.finance",
+   "notice_type": "suspension",
+   "severity": "info",
+   "due_date": "2026-08-06"
+  },
+  "N040": {
+   "notice_id": "N040",
+   "domain": "iota.guide",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-09-02"
+  },
+  "N041": {
+   "notice_id": "N041",
+   "domain": "kappa.law",
+   "notice_type": "ownership",
+   "severity": "critical",
+   "due_date": "2026-10-10"
+  },
+  "N042": {
+   "notice_id": "N042",
+   "domain": "lambda.care",
+   "notice_type": "dns",
+   "severity": "info",
+   "due_date": "2026-11-01"
+  },
+  "N043": {
+   "notice_id": "N043",
+   "domain": "mu.fit",
+   "notice_type": "security",
+   "severity": "info",
+   "due_date": "2026-12-05"
+  },
+  "N044": {
+   "notice_id": "N044",
+   "domain": "nu.jobs",
+   "notice_type": "renewal",
+   "severity": "info",
+   "due_date": "2026-03-17"
+  },
+  "N045": {
+   "notice_id": "N045",
+   "domain": "xi.work",
+   "notice_type": "security",
+   "severity": "warning",
+   "due_date": "2026-04-22"
+  },
+  "N046": {
+   "notice_id": "N046",
+   "domain": "omicron.rip",
+   "notice_type": "suspension",
+   "severity": "info",
+   "due_date": "2026-05-14"
+  },
+  "N047": {
+   "notice_id": "N047",
+   "domain": "pi.zone",
+   "notice_type": "transfer",
+   "severity": "info",
+   "due_date": "2026-06-18"
+  },
+  "N048": {
+   "notice_id": "N048",
+   "domain": "rho.chat",
+   "notice_type": "ownership",
+   "severity": "warning",
+   "due_date": "2026-07-27"
+  },
+  "N049": {
+   "notice_id": "N049",
+   "domain": "sigma.video",
+   "notice_type": "dns",
+   "severity": "info",
+   "due_date": "2026-08-31"
+  },
+  "N050": {
+   "notice_id": "N050",
+   "domain": "tau.email",
+   "notice_type": "security",
+   "severity": "critical",
+   "due_date": "2026-09-27"
+  }
+ }
+}

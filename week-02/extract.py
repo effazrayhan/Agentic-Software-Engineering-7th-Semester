@@ -1,9 +1,10 @@
 import argparse
 import json
+import statistics
 import urllib.request
 
 from agentlab.lm import Ledger
-from notices import load_corpus, load_schema, validate_notice
+from notices import load_answer_key, load_corpus, load_schema, validate_notice
 
 SYSTEM_PROMPT = (
     "Extract the domain notice into one JSON object with exactly these fields: "
@@ -63,16 +64,45 @@ def run_extraction(notices, backend, ledger, runs=3):
     return rows
 
 
-def summarize(rows):
+SCORED = ("notice_id", "domain", "notice_type", "severity", "due_date")
+
+
+def field_accuracy(record, gold):
+    if record is None:
+        return 0.0
+    return sum(record[f] == gold[f] for f in SCORED) / len(SCORED)
+
+
+def _spread(values):
+    return {"mean": statistics.fmean(values), "min": min(values), "max": max(values),
+            "stdev": statistics.pstdev(values)}
+
+
+def summarize(rows, key=None):
     summary = {}
     for approach in APPROACHES:
         subset = [row for row in rows if row["approach"] == approach]
         valid = sum(row["valid"] for row in subset)
+        runs = []
+        for n in sorted({row["run"] for row in subset}):
+            part = [row for row in subset if row["run"] == n]
+            entry = {
+                "run": n,
+                "invalid_rate": 1 - sum(r["valid"] for r in part) / len(part),
+                "cost_usd": sum(r["cost_usd"] for r in part),
+            }
+            if key:
+                entry["field_accuracy"] = statistics.fmean(
+                    field_accuracy(parse_reply(r["output"]), key[r["notice_id"]]) for r in part
+                )
+            runs.append(entry)
         summary[approach] = {
             "calls": len(subset),
             "valid": valid,
             "valid_rate": valid / len(subset) if subset else 0.0,
             "cost_usd": sum(row["cost_usd"] for row in subset),
+            "runs": runs,
+            "spread": {m: _spread([r[m] for r in runs]) for m in runs[0] if m != "run"} if runs else {},
         }
     return summary
 
@@ -125,7 +155,7 @@ def main():
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
     with open(args.summary, "w", encoding="utf-8") as handle:
-        json.dump(summarize(rows), handle, ensure_ascii=False, indent=2)
+        json.dump(summarize(rows, load_answer_key()), handle, ensure_ascii=False, indent=2)
     print(f"{len(rows)} calls, ledger total ${ledger.total_cost:.6f}")
 
 

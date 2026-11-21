@@ -2,8 +2,8 @@ import json
 import unittest
 
 from agentlab.lm import Ledger
-from extract import SYSTEM_PROMPT, parse_reply, run_extraction, summarize
-from notices import load_corpus
+from extract import SYSTEM_PROMPT, field_accuracy, parse_reply, run_extraction, summarize
+from notices import load_answer_key, load_corpus
 
 VALID = {
     "schema_version": "1.0",
@@ -107,6 +107,28 @@ class TestExtract(unittest.TestCase):
             load_corpus()["notices"], FakeBackend(), Ledger(), runs=3
         )
         self.assertEqual(len(rows), 300)
+
+
+class TestScoring(unittest.TestCase):
+    GOLD = {k: VALID[k] for k in ("notice_id", "domain", "notice_type", "severity", "due_date")}
+
+    def test_field_accuracy(self):
+        self.assertEqual(field_accuracy(VALID, self.GOLD), 1.0)
+        self.assertAlmostEqual(field_accuracy({**VALID, "severity": "critical"}, self.GOLD), 0.8)
+        self.assertEqual(field_accuracy(None, self.GOLD), 0.0)
+
+    def test_answer_key_covers_corpus(self):
+        key = load_answer_key()
+        self.assertEqual(set(key), {n["id"] for n in load_corpus()["notices"]})
+
+    def test_per_run_and_spread(self):
+        notices = [{"id": "N001", "text": "x"}]
+        rows = run_extraction(notices, GrammarOnlyBackend(), Ledger(), runs=3)
+        s = summarize(rows, {"N001": self.GOLD})
+        self.assertEqual(len(s["grammar"]["runs"]), 3)
+        self.assertEqual(s["grammar"]["spread"]["field_accuracy"]["mean"], 1.0)
+        self.assertEqual(s["prompt_only"]["spread"]["invalid_rate"]["min"], 1.0)
+        self.assertEqual(s["prompt_only"]["spread"]["invalid_rate"]["max"], 1.0)
 
 
 if __name__ == "__main__":
