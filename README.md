@@ -1,6 +1,6 @@
 # Agentic Software Engineering, Part 1
 
-Local-only assignments using Ollama (`qwen2.5:3b` at `http://localhost:11434`). No hosted APIs, no agent frameworks. Python 3 standard library only (exception: `matplotlib` allowed for the A2 chart; the included `chart.png` was generated without requiring it).
+Local-only assignments using Ollama (`qwen2.5:3b` at `http://localhost:11434`). No hosted APIs, no agent frameworks. Python 3 standard library only (exceptions: `matplotlib` allowed for the A2 chart, and `assignment-3` installs `requests`, `python-dotenv`, `tzdata` from its `requirements.txt`).
 
 ## Repository layout
 - `a1_sql_agent/` — SQL calculation agent (SQLite + tool-using agent)
@@ -14,6 +14,7 @@ Local-only assignments using Ollama (`qwen2.5:3b` at `http://localhost:11434`). 
   - Artifacts (included): `results.csv` (100 calls), `comparison.csv` (50 pairs), `chart.png`, `baseline_and_cache.json`, `smoke_results.csv`, `smoke_comparison.csv`
   - Reports/README: `report_a2.md`, `README.md`
 - `week-02/` — Week 02 assignment (KV-cache size + notice extraction), built on branch `assignment-2`; see `week-02/README.md`. Contains flagged stand-ins for the missing answer key, ledger, and notice corpus.
+- `assignment-3/` — Lecture 03 evaluation: tool-calling agent over the IIT notice corpus, scripted-model tests, and a 20-task x 3-trial run; see `assignment-3/README.md`. Artifacts in `assignment-3/results/eval_20261201_103404/`.
 - `AI_LOG.md` — per-stage work log
 - `report_a1.md` — A1 report (draft; pending completed baseline + failure analysis/improvement)
 - `report_a2.md` — A2 report (final short report based on included real run)
@@ -78,6 +79,18 @@ python3 analyze.py --results results.csv --dataset dataset.tsv --comparison comp
 ```
 - Full-run artifacts (`results.csv`, `comparison.csv`, `chart.png`) and `report_a2.md` are included from a real run. To regenerate from scratch, remove/replace those outputs and rerun the commands above.
 - Settings held constant for EN/BN: same fixed system prompt, temperature 0, fixed seed, `num_predict=256`, `keep_alive=0` on every call, no "answer in the same language" instruction.
+
+### Lecture 03 — 20 tasks x 3 trials
+```bash
+cd assignment-3
+pip install -r requirements.txt
+ollama pull qwen2.5:3b
+python3 -m unittest -v test_agent   # scripted model, no network, no weights
+python3 evaluate.py                 # writes results/eval_<timestamp>/
+```
+- The included run (`results/eval_20261201_103404/`) is a real run: pass@3 0.70, pass^3 0.65, 41/60 trials passed.
+- Each trial builds a fresh registry and conversation with a fixed clock; expected values live only in `data/tasks.json`.
+- `summary.json` records model, host, temperature, seed, context size, step cap, corpus version and SHA-256, system prompt SHA-256, fixture time, and Python version.
 
 ## Notes
 - `a1_sql_agent/data.db` is rebuildable from `build_db.py` and not committed.

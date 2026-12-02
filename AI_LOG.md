@@ -80,3 +80,7 @@
 [Stage 19] WROTE: Installed Ollama 0.40.16 locally under /tmp/opencode/ollama (official installer needed sudo), started the server, pulled qwen2.5:3b, updated week-02/report.md to record the real 2-call smoke test and current environment status; no code changes.
 [Stage 19] PROVED BY: `/api/tags` lists qwen2.5:3b; week-02 unit tests 23 OK; real smoke run of one notice x 2 approaches produced 2 valid records (120 input / 91 output tokens each, $0.0000726 each).
 [Stage 19] I REVIEWED: 
+
+[Stage 20] WROTE: Added assignment-3/ — the IIT notice agent (loop, tools, schemas, prompts, llm, records), graders/metrics/evaluate, data/notices.json + data/tasks.json, 13 scripted-model tests, and the finished 60-attempt evaluation in results/eval_20261201_103404/. Root README gets a layout entry and a Lecture 03 run section.
+[Stage 20] PROVED BY: `cd assignment-3 && python3 -m unittest -v test_agent` — 13 tests OK (no network, no weights); metrics recomputed independently from runs.jsonl match summary.json exactly (pass@3 0.70, pass^3 0.65, 41/60 trials, p95 42570 ms).
+[Stage 20] I REVIEWED: every expected value in data/tasks.json is checked by the graders and never enters the prompt; trials are three fresh attempts per task; the included results directory matches the code and corpus shipped alongside it.
